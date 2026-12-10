@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartHome IA</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><h1>SmartHome IA</h1>
+<button id="btnCam">Activar cámara</button><button id="btnMic">Activar micrófono</button><button id="btnVoz">Activar voz</button></header>
+<p id="estado">Elige un ambiente con clic o diciendo su nombre (con la voz activada). Los comandos se aplican a ese ambiente.</p>
+<div id="panel"><span>🌡️ <b id="temp">24.0</b> °C</span><span id="sensor"></span>
+<span id="sugerencia" hidden><span id="pregunta"></span> <button id="si">Sí</button><button id="no">No</button></span></div>
+<main><div><div class="techo"></div><section id="casa"></section></div>
+<aside>
+<div class="camara"><video id="video" autoplay muted playsinline></video><p>Gesto: <b id="gesto">ninguno</b></p></div>
+<section><h2 id="tituloGuia"></h2><table id="guia"></table></section>
+<section><h2>Ajustes</h2>
+<label>Sensibilidad del aplauso <input id="umbral" type="range" min="0.1" max="0.9" step="0.05" value="0.35"></label>
+<small>Más a la izquierda, más sensible.</small>
+<label class="casilla"><input type="checkbox" id="regular"> Regular la luz con la altura de la mano</label></section>
+<details><summary>Entrenar gestos</summary>
+<select id="clase"></select><button id="btnMuestra">Capturar muestra</button><button id="btnEntrenar">Entrenar modelo</button>
+<p id="muestras">0 muestras</p></details>
+<section><div class="fila"><h2>Historial</h2><button id="btnBorrar">Borrar</button></div><ul id="historial"></ul></section>
+</aside></main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<script src="js/historial.js"></script><script src="js/dispositivos.js"></script><script src="js/casa.js"></script>
+<script src="js/gestos.js"></script><script src="js/audio.js"></script><script src="js/voz.js"></script><script src="js/extras.js"></script><script src="js/main.js"></script>
+</body></html>
